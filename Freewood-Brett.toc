@@ -2,7 +2,7 @@
 ## Title: Freewood |cffc89b3cBrett|r
 ## Notes: Job board: players post quests, others browse them. Built on Core, Codex and Creator.
 ## Notes-deDE: Auftragsbrett: Spieler stellen Quests ein, andere sehen sie. Baut auf Core, Codex und Creator.
-## Author: Dominik
+## Author: Lacustat
 ## Version: 0.6.0
 ## Dependencies: Freewood-Core, Freewood-Codex, Freewood-Creator
 ## OptionalDeps: Freewood-Dev, Freewood-Beasts
