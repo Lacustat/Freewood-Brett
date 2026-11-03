@@ -1,7 +1,7 @@
 # Freewood-Forever-Brett
 
 **Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.6.0 · Interface 16001 (World of Warcraft: Forever).
-
+![Board](https://github.com/Lacustat/Freewood-OctoWoW-Bilder/blob/main/board.jpg)
 ## Inhalt · Contents
 - [Deutsch](#deutsch)
 - [English](#english)
