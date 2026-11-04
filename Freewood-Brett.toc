@@ -7,6 +7,7 @@
 ## Dependencies: Freewood-Core, Freewood-Codex, Freewood-Creator
 ## OptionalDeps: Freewood-Dev, Freewood-Beasts
 ## IconTexture: Interface\Icons\INV_Misc_Note_02
+## X-Wago-ID: qKQgQkNx
 
 Locales.lua
 Brett.lua
