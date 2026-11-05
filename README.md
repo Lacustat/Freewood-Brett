@@ -1,7 +1,9 @@
-# Freewood-Forever-Brett
+# Freewood-Brett
 
-**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.6.0 · Interface 16001 (World of Warcraft: Forever).
+**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.6.1 · Interface 16001 (World of Warcraft: Forever).
+
 ![Board](https://github.com/Lacustat/Freewood-OctoWoW-Bilder/blob/main/board.jpg)
+
 ## Inhalt · Contents
 - [Deutsch](#deutsch)
 - [English](#english)
@@ -13,7 +15,7 @@ Das Auftragsbrett: Spieler stellen eigene Aufträge (aus dem Creator) ein, ander
 
 ### Funktionen
 - Aufträge einstellen, durchsuchen, annehmen, abgeben; Bewertungen.
-- Verteilung über Gilde, Gruppe, Schlachtzug oder einen versteckten Kanal; weitergegebene Meldungen zählen erst, wenn zwei verschiedene Spieler sie bestätigen.
+- Verteilung über Gilde, Gruppe und Schlachtzug (der versteckte Kanal ist aus, weil Forever dort kein Senden erlaubt); weitergegebene Meldungen zählen erst, wenn zwei verschiedene Spieler sie bestätigen.
 - Melden, Löschen und Sperren: Berechtigte (Eigentümer, Moderator, mit dem Modul Dev) können Aufträge löschen und Spieler sperren.
 - Nachnahme-Schutz: der vereinbarte Preis wird geprüft, bevor der Auftrag abgeschlossen wird; bei Abweichung wird die Annahme verweigert.
 - Wildtierdaten per Brief: werden immer geteilt; ein Import-Dialog im Briefkasten übernimmt sie.
@@ -44,7 +46,7 @@ The job board: players post their own jobs (made with the Creator), others see t
 
 ### Features
 - Post, browse, accept and turn in jobs; ratings.
-- Distribution via guild, party, raid or a hidden channel; relayed messages only count once two different players confirm them.
+- Distribution via guild, party and raid (the hidden channel is off because Forever does not allow sending there); relayed messages only count once two different players confirm them.
 - Report, delete and block: authorised users (owner, moderator, with the Dev module) can delete jobs and block players.
 - Cash-on-delivery protection: the agreed price is checked before the job is completed; on a mismatch the acceptance is refused.
 - Beast data by letter: always shared; an import dialog at the mailbox takes it over.

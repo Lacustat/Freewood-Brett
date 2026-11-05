@@ -489,7 +489,7 @@ local function Distribution(kind)
             return "RAID"
         end
     elseif kind == "global" then
-        if GetChannelName then
+        if Brett.ChannelWanted() and GetChannelName then
             local id = GetChannelName(GLOBAL_CHANNEL)
             if type(id) == "number" and id > 0 then return "CHANNEL", id end
         end
@@ -1724,8 +1724,18 @@ function CheckChannel(gen, left)
     C_Timer.After(2, function() CheckChannel(gen, left - 1) end)
 end
 
+function Brett.ChannelWanted()
+    return DB().settings.shareChannel == true
+end
+
 function Brett.JoinGlobal()
     if not Brett.Sharing() then return end
+    if not Brett.ChannelWanted() then
+        -- Kanal nicht gewuenscht (Forever erlaubt dort kein Senden): frueher beigetretenen verlassen
+        if ChannelId() then Brett.LeaveGlobal() end
+        state.channel = "off"
+        return
+    end
     if ChannelId() then
         state.channel = "ok"
         return

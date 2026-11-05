@@ -313,7 +313,7 @@ local function Build(content)
         if selected and not stillThere then selected = nil end
         listScroll:SetContentHeight(math.max(1, #list * ROW_H))
         local st = Brett.net.channel
-        netLabel:SetText(not Brett.Sharing() and L2.BRETT_NET_OFF or (st == "ok" and L2.BRETT_NET_OK) or ((st == "joining" or st == "off") and L2.BRETT_NET_WAIT) or L2.BRETT_NET_NONE)
+        netLabel:SetText(not Brett.Sharing() and L2.BRETT_NET_OFF or (not Brett.ChannelWanted() and L2.BRETT_NET_GROUPS) or (st == "ok" and L2.BRETT_NET_OK) or ((st == "joining" or st == "off") and L2.BRETT_NET_WAIT) or L2.BRETT_NET_NONE)
         Fill()
     end
 
