@@ -25,6 +25,8 @@
 --   J|Dev|Geber|oid|Grund      dasselbe, weitergegeben (zaehlt bei zwei Meldern)
 --   B|Name|an|t|Grund          Dev sperrt (an=1) oder entsperrt (an=0) einen Spieler
 --   N|Dev|Name|an|t|Grund      dasselbe, weitergegeben (zaehlt bei zwei Meldern)
+--   H|art|oid|rev|i|n|Teil     Herausforderung (art c) oder Erfolg (art a) des Absenders, Teil i von n (BrettShare.lua)
+--   G|art|oid                  Absender zieht diese Herausforderung / diesen Erfolg zurueck
 --
 -- db.orders[schluessel] = { key, giver, oid, rev, name, text, reward, money, cat, lvl, req, once, exp, posted, seen, verified, objs }
 -- chardb.mine[oid]      = { qid = Creator-ID, ...wie oben ohne key... }
@@ -71,8 +73,8 @@ local Brett = FW:NewModule("Brett", {
     version = GetMeta("Version") or "dev",
     title = L.BRETT_TITLE,
     description = L.BRETT_DESC,
-    defaults = { orders = {}, cancels = {}, reviews = {}, blocks = {}, reports = {}, require = { on = false, t = 0, by = "" }, settings = { share = true } },
-    charDefaults = { mine = {}, nextOid = 1, accepted = {}, claims = {}, reports = {}, deals = {} },
+    defaults = { orders = {}, shared = {}, cancels = {}, reviews = {}, blocks = {}, reports = {}, require = { on = false, t = 0, by = "" }, settings = { share = true } },
+    charDefaults = { mine = {}, nextOid = 1, shareMine = {}, nextShare = 1, accepted = {}, claims = {}, reports = {}, deals = {} },
 })
 NS.Brett = Brett
 FW.Brett = Brett
@@ -671,6 +673,7 @@ function Brett.Announce()
     Broadcast("O|" .. OwnCount())
     if Brett.AnnounceReviews then Brett.AnnounceReviews() end
     if Brett.AnnounceMod then Brett.AnnounceMod() end
+    if Brett.AnnounceShares then Brett.AnnounceShares() end
     Trace(string.format("Verkuendet: %d Stuecke eingereiht, Warteschlange %d, Kanal=%s, Gilde=%s", n, #state.queue, tostring(state.channel), tostring(Distribution("guild"))))
     return n
 end
@@ -760,6 +763,8 @@ function Brett.OnMessage(channel, sender, text)
         Changed()
     elseif kind == "Q" then
         AnswerQuery(skey, Clean(sender))
+    elseif kind == "H" or kind == "G" then
+        if Brett.OnShareMessage then Brett.OnShareMessage(kind, skey, sender, f) end
     end
 end
 
@@ -1813,6 +1818,10 @@ function Brett.Stop()
     FW:UnregisterEvent("CHAT_MSG_ADDON", Brett)
     state.queue = {}
 end
+
+-- Fuer BrettShare.lua (Herausforderungen und Erfolge teilen): die Sende- und Pruefhilfen dieser Datei
+Brett.T = { Broadcast = Broadcast, Txt = Txt, Num = Num, Split = Split, KeyOf = KeyOf, Clean = Clean, IsBlocked = IsBlocked,
+    Hash = Hash, Changed = Changed, SelfKey = SelfKey, SelfName = Brett.SelfName, Now = Now, Clock = Clock, Trace = Trace, CharDB = CharDB, DB = DB }
 
 function Brett:OnEnable()
     Brett.Purge()

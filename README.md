@@ -1,6 +1,6 @@
 # Freewood-Brett
 
-**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.6.2 · Interface 16001 (World of Warcraft: Forever).
+**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.7.0 · Interface 16001 (World of Warcraft: Forever).
 
 ![Board](https://github.com/Lacustat/Freewood-OctoWoW-Bilder/blob/main/board.jpg)
 
@@ -20,6 +20,7 @@ Das Auftragsbrett: Spieler stellen eigene Aufträge (aus dem Creator) ein, ander
 - Melden, Löschen und Sperren: Berechtigte (Eigentümer, Moderator, mit dem Modul Dev) können Aufträge löschen und Spieler sperren.
 - Nachnahme-Schutz: der vereinbarte Preis wird geprüft, bevor der Auftrag abgeschlossen wird; bei Abweichung wird die Annahme verweigert.
 - Wildtierdaten per Brief: werden immer geteilt; ein Import-Dialog im Briefkasten übernimmt sie.
+- Neu in 0.7.0: Herausforderungen und eigene Erfolge aus dem Creator lassen sich aufs Brett stellen (Knopf „Aufs Brett“ im Creator). Andere sehen sie im Reiter „Brett: Neues“ und übernehmen sie mit einem Klick in ihre Liste (Core: Reiter „Herausforderungen“ / „Erfolge“). Es werden nur reine Daten übertragen, nie Code; jede Definition wird beim Empfang vom Core gegen die feste Liste geprüft (Datei `BrettShare.lua`, Nachrichten `H` und `G`). Der Absender setzt das Spiel; gesperrte Spieler werden ignoriert. Noch ohne Weitergabe über Dritte und ohne Prüfpflicht (das gibt es bisher nur für Quests). Test: `texlua tests/share_test.lua` (Core-Ordner per `FW_CORE`). Ungeprüft im Spiel.
 
 ### Abhängigkeiten
 - Benötigt: `Freewood-Core`, `Freewood-Codex`, `Freewood-Creator`
@@ -51,6 +52,7 @@ The job board: players post their own jobs (made with the Creator), others see t
 - Report, delete and block: authorised users (owner, moderator, with the Dev module) can delete jobs and block players.
 - Cash-on-delivery protection: the agreed price is checked before the job is completed; on a mismatch the acceptance is refused.
 - Beast data by letter: always shared; an import dialog at the mailbox takes it over.
+- New in 0.7.0: challenges and custom achievements from the Creator can be posted on the board (button "Post on board" in the Creator). Others see them in the "Board: New" tab and take them over into their own list with one click (Core: "Challenges" / "Achievements" tabs). Only plain data is transferred, never code; on receipt the Core checks every definition against the fixed list (file `BrettShare.lua`, messages `H` and `G`). The game sets the sender; blocked players are ignored. No relaying through third parties and no review requirement yet (those exist for quests only). Test: `texlua tests/share_test.lua` (Core folder via `FW_CORE`). Unchecked in game.
 
 ### Dependencies
 - Required: `Freewood-Core`, `Freewood-Codex`, `Freewood-Creator`
