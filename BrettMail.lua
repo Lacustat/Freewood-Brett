@@ -21,9 +21,12 @@ local function Money(c)
     return C and C.FormatMoney and C.FormatMoney(c) or tostring(c)
 end
 
--- Ergebnis fuer Brief i: nil (keine Nachnahme) | "ok" | "high" | "nodeal", Sender, Betrag, vereinbart
+-- Ergebnis fuer Brief i: nil (keine Nachnahme oder Pruefung aus) | "ok" | "high" | "nodeal", Sender, Betrag, vereinbart
 local function Inspect(i)
     if not _G.GetInboxHeaderInfo then return nil end
+    -- Einstellung "Nachnahme pruefen" (Freewood-Mail): aus = keine Pruefung, jeder traegt selbst die Verantwortung
+    local M = FW.Mail
+    if M and M.db and M.db.settings and M.db.settings.codCheck == false then return nil end
     local ok, _, _, sender, subject, money, cod = pcall(GetInboxHeaderInfo, i)
     if not ok or not sender then return nil end
     cod = tonumber(cod) or 0
@@ -57,32 +60,28 @@ function Brett.ScanInbox()
     return flagged
 end
 
--- Den geoeffneten Brief sperren, wenn die Nachnahme zu hoch ist
+-- Hinweis im geoeffneten Brief, wenn die Nachnahme zu hoch ist oder kein Auftrag dazu bekannt ist (keine Sperre mehr:
+-- der Spieler entscheidet selbst, das Spiel fragt vor dem Bezahlen ohnehin nach)
 local note
 local function LockOpenMail()
     local id = _G.InboxFrame and InboxFrame.openMailID
     if not id or not _G.OpenMailFrame then return end
     local st, sender, cod, best = Inspect(id)
     if note then note:Hide() end
-    if st ~= "high" then return end
-    for k = 1, ATTACH_MAX do
-        local b = _G["OpenMailAttachmentButton" .. k]
-        if b and b.Disable then pcall(b.Disable, b) end
-    end
+    if st ~= "high" and st ~= "nodeal" then return end
     if not note and OpenMailFrame.CreateFontString then
         note = OpenMailFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
         note:SetPoint("TOP", OpenMailFrame, "TOP", 0, -34)
         note:SetTextColor(1, 0.25, 0.2)
     end
     if note then
-        note:SetText(string.format(FW.L.BRETT_COD_HIGH, tostring(sender), Money(cod), Money(best)))
+        if st == "high" then
+            note:SetText(string.format(FW.L.BRETT_COD_HIGH, tostring(sender), Money(cod), Money(best)))
+        else
+            note:SetText(string.format(FW.L.BRETT_COD_NODEAL, tostring(sender), Money(cod)))
+        end
         note:SetWidth(300)
         note:Show()
-    end
-    local key = "lock|" .. tostring(sender) .. "|" .. tostring(cod)
-    if not warned[key] then
-        warned[key] = true
-        Say(string.format(FW.L.BRETT_COD_LOCKED, tostring(sender)))
     end
 end
 Brett.LockOpenMail = LockOpenMail

@@ -1,6 +1,6 @@
 # Freewood-Brett
 
-**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.7.0 · Interface 16001 (World of Warcraft: Forever).
+**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.7.1 · Interface 16001 (World of Warcraft: Forever).
 
 ![Board](https://github.com/Lacustat/Freewood-OctoWoW-Bilder/blob/main/board.jpg)
 
@@ -34,6 +34,7 @@ Den Ordner `Freewood-Brett` nach `World of Warcraft\_forever_\Interface\AddOns\`
 
 ### Hinweise
 
+- 0.7.1: Die Nachnahme-Prüfung sperrt das Entnehmen im Blizzard-Briefkasten nicht mehr, sie zeigt nur noch einen roten Hinweis (zu hoch oder kein Auftrag dazu). Sie lässt sich in den Einstellungen von Freewood-Mail ausschalten („Nachnahme mit dem Brett prüfen“). Ungeprüft im Spiel.
 - Noch nicht im Live-Betrieb mit zwei Spielern getestet (Checkliste im Projekt). Die Texte in Nachrichten enthalten nie die Zeichen `|`, `~` und `,`.
 
 ### Lizenz
@@ -66,6 +67,7 @@ Copy the folder `Freewood-Brett` to `World of Warcraft\_forever_\Interface\AddOn
 
 ### Notes
 
+- 0.7.1: The cash-on-delivery check no longer blocks taking items in the Blizzard mailbox, it only shows a red note (too high or no quest for it). It can be switched off in the Freewood-Mail settings ("Check cash on delivery against the board"). Unchecked in game.
 - Not yet tested live with two players (checklist in the project). Message texts never contain the characters `|`, `~` and `,`.
 
 ### License
