@@ -26,7 +26,7 @@ local function Inspect(i)
     if not _G.GetInboxHeaderInfo then return nil end
     -- Einstellung "Nachnahme pruefen" (Freewood-Mail): aus = keine Pruefung, jeder traegt selbst die Verantwortung
     local M = FW.Mail
-    if M and M.db and M.db.settings and M.db.settings.codCheck == false then return nil end
+    if not (M and M.db and M.db.settings and M.db.settings.codCheck == true) then return nil end
     local ok, _, _, sender, subject, money, cod = pcall(GetInboxHeaderInfo, i)
     if not ok or not sender then return nil end
     cod = tonumber(cod) or 0
