@@ -3,7 +3,7 @@
 ## Notes: Job board: players post quests, others browse them. Built on Core, Codex and Creator.
 ## Notes-deDE: Auftragsbrett: Spieler stellen Quests ein, andere sehen sie. Baut auf Core, Codex und Creator.
 ## Author: Lacustat
-## Version: 0.7.2
+## Version: 0.7.3
 ## Dependencies: Freewood-Core, Freewood-Codex, Freewood-Creator
 ## OptionalDeps: Freewood-Dev, Freewood-Beasts
 ## IconTexture: Interface\Icons\INV_Misc_Note_02
