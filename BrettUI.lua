@@ -318,7 +318,7 @@ local function Build(content)
     end
 
     f.Select = Show
-    FW:On("BRETT_CHANGED", function() if f:IsShown() then f.Refresh() end end, f)
+    FW:On("BRETT_CHANGED", function() if f:IsVisible() then f.Refresh() end end, f)   -- IsVisible: nicht bei geschlossenem Fenster
     return f
 end
 
