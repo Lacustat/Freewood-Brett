@@ -126,7 +126,10 @@ function Brett.SelfName()
     end
     if not name and _G.UnitName then name = (UnitName("player")) end
     if not name then return "?" end
-    local realm = (_G.GetNormalizedRealmName and GetNormalizedRealmName()) or (_G.GetRealmName and GetRealmName()) or ""
+    -- Realm ueber den Core: leerer Text vom Spiel zaehlt nicht (Forever_Failure F-37)
+    local realm = (FW.Util and FW.Util.NormalizedRealm and FW.Util.NormalizedRealm())
+        or ((_G.GetNormalizedRealmName and GetNormalizedRealmName() ~= "") and GetNormalizedRealmName())
+        or (_G.GetRealmName and GetRealmName()) or ""
     local function Flat(s) return (tostring(s or ""):gsub("[%s%-]", ""):lower()) end
     if second and second ~= "" and Flat(second) ~= Flat(realm) then
         name = name .. " " .. second
@@ -1830,4 +1833,25 @@ end
 
 function Brett:OnDisable()
     Brett.Stop()
+end
+
+-- Anwesenheit unter "name-" (leerer Realm, Forever_Failure F-37) auf den eigenen Realm umschreiben (0.7.5)
+function Brett.FixEmptyRealm()
+    local raw = FW.db and FW.db.modules and FW.db.modules.Brett
+    local t = Trust()
+    local realm = t and t.OwnRealm and t.OwnRealm() or ""
+    if type(raw) ~= "table" or type(raw.presence) ~= "table" or realm == "" then return 0 end
+    local n = 0
+    for key, v in pairs(raw.presence) do
+        if type(key) == "string" and key:sub(-1) == "-" then
+            local newKey = key .. realm
+            if type(v) == "number" and (tonumber(raw.presence[newKey]) or 0) < v then raw.presence[newKey] = v end
+            raw.presence[key] = nil
+            n = n + 1
+        end
+    end
+    return n
+end
+if FW.Util and FW.Util.OnRealmFix then
+    FW.Util.OnRealmFix("Brett", Brett.FixEmptyRealm)
 end

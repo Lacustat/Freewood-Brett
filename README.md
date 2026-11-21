@@ -1,6 +1,6 @@
 # Freewood-Brett
 
-**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.7.4 · Interface 16001 (World of Warcraft: Forever).
+**Deutsch & English · German & English.** Autor · Author: Lacustat. Version 0.7.5 · Interface 16001 (World of Warcraft: Forever).
 
 ![Board](https://github.com/Lacustat/Freewood-OctoWoW-Bilder/blob/main/board.jpg)
 
@@ -15,6 +15,7 @@
 Das Auftragsbrett: Spieler stellen eigene Aufträge (aus dem Creator) ein, andere sehen sie, nehmen sie an und bewerten sie. Es baut auf Core, Codex und Creator auf.
 
 ### Funktionen
+- Ab 0.7.5: Eigener Realm über den Core; Anwesenheit unter „name-“ wird beim Anmelden auf den eigenen Realm umgeschrieben (Forever_Failure F-37).
 - Aufträge einstellen, durchsuchen, annehmen, abgeben; Bewertungen.
 - Verteilung über Gilde, Gruppe und Schlachtzug (der versteckte Kanal ist aus, weil Forever dort kein Senden erlaubt); weitergegebene Meldungen zählen erst, wenn zwei verschiedene Spieler sie bestätigen.
 - Melden, Löschen und Sperren: Berechtigte (Eigentümer, Moderator, mit dem Modul Dev) können Aufträge löschen und Spieler sperren.
@@ -49,6 +50,7 @@ GPL-3.0, siehe `LICENSE`.
 The job board: players post their own jobs (made with the Creator), others see them, accept them and rate them. It builds on Core, Codex and Creator.
 
 ### Features
+- Since 0.7.5: own realm via the Core; presence under "name-" is rewritten to the own realm on login (Forever_Failure F-37).
 - Post, browse, accept and turn in jobs; ratings.
 - Distribution via guild, party and raid (the hidden channel is off because Forever does not allow sending there); relayed messages only count once two different players confirm them.
 - Report, delete and block: authorised users (owner, moderator, with the Dev module) can delete jobs and block players.
