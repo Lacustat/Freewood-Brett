@@ -336,12 +336,10 @@ local function Build(content)
         onChange = function(v) filter = v or "all"; f.Render() end,
     })
     dd:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
-    local hint = UI.CreateLabel(f, L.BRETT_SHARE_HINT, { size = 10, color = "textDim", justifyV = "TOP" })
-    hint:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -30)
-    hint:SetPoint("RIGHT", f, "RIGHT", -10, 0)
-    hint:SetHeight(28); hint:SetWordWrap(true)
+    -- Erklaerung als goldenes "i" hinter dem Titel (0.8.0)
+    if UI.CreateInfoIcon then UI.CreateInfoIcon(f, L.BRETT_SHARE_TITLE, L.BRETT_SHARE_HINT):SetPoint("LEFT", title, "RIGHT", 6, 0) end
     local scroll = UI.CreateScrollFrame(f)
-    scroll:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -64)
+    scroll:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -34)
     scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
     local child = scroll.child
     local pool, used = {}, 0
